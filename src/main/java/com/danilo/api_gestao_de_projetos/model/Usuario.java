@@ -8,7 +8,7 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(nullable = false)
+    @Column(nullable = false);
     private String nome;
 
     @Column(nullable = false, unique = true)
@@ -22,12 +22,13 @@ public class Usuario {
     }
 
     public Usuario(String nome, String email, String senha) {
-        this.nome = nome;
-        this.email = email;     // Construtores com parametros
+        this.id = id;
+        this.nome = nome;  // Construtor com parâmetro
+        this.email = email;
         this.senha = senha;
     }
 
-    // Getters Obrigatórios
+    // Getters obrigatórios
     public Integer getId() { return id; }
     public String getNome() { return nome; }
     public String getEmail() { return email; }
@@ -48,4 +49,3 @@ public class Usuario {
                 '}'; // não mostra a senha por segurança
     }
 }
-

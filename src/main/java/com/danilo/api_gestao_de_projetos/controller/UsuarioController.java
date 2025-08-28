@@ -14,7 +14,7 @@ import java.util.List;
 @RequestMapping("/usuarios")
 public class UsuarioController {
 
-    // UserService faz a mediação de trazer a resposta do banco de dados
+    // UserService faz a mediação para trazer a resposta do banco de dados
     @Autowired
     private UsuarioService usuarioService;
 
@@ -25,7 +25,7 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioSalvo);
     }
 
-    // Read - Buscar por email
+    // Read - Buscar Usuario
     @GetMapping("/buscar")
     public ResponseEntity<Usuario> buscarPorEmail(@RequestParam String email) {
         Usuario usuario = usuarioService.buscarUsuarioPorEmail(email);
@@ -33,36 +33,36 @@ public class UsuarioController {
     }
 
     // Read - Listar Todos
-    @GetMapping
-    public ResponseEntity<List<Usuario>> listarTodos() {
+    public ResponseEntity<List<Usuario>> buscarTodosUsuarios() {
         List<Usuario> usuarios = usuarioService.listarTodosUsuarios();
         return ResponseEntity.ok(usuarios);
     }
 
     // Update - Atualizar
-    @PutMapping("{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<Usuario> atualizarUsuario(@PathVariable Integer id,
                                                     @RequestBody Usuario usuario) {
-    Usuario usuarioAtualizado = usuarioService.atualizarUsuario(id, usuario);
+        Usuario usuarioAtualizado = usuarioService.atualizarUsuario(id, usuario);
         return ResponseEntity.ok().build();
     }
 
-        // Delete - Deletar
-        @DeleteMapping("{id}")
-        public ResponseEntity<Void> deletarUsuario(@PathVariable Integer id) {
-            UsuarioService.deletarUsuario(id);
-            return ResponseEntity.ok().build();
-        }
+    // Delete - Deletar
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletarUsuario(@PathVariable Integer id) {
+        usuarioService.deletarUsuario(id);
+        return ResponseEntity.ok().build();
+    }
 
-        // Login
-        @PostMapping("/login")
-        public ResponseEntity<String> login(@RequestParam String email,
-                                            @RequestParam String senha) {
-            boolean loginValido = usuarioService.verificarLogin(email, senha);
-            if (loginValido) {
-                return ResponseEntity.ok("Login realizado com sucesso");
-            } else {
-                return ResponseEntity.status(401).body("Email ou senha inválidos");
-            }
+    // Login
+    @PostMapping("/login")
+    public ResponseEntity<String> login(@RequestParam String email,
+                                        @RequestParam String senha) {
+        boolean loginValido = usuarioService.verificarLogin(email, senha);
+        if (loginValido) {
+            return ResponseEntity.ok("Login realizado com sucesso");
+        } else {
+            return ResponseEntity.status(401).body("Email ou senha inválidos");
         }
+    }
+
 }
