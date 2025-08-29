@@ -1,8 +1,7 @@
 package com.danilo.api_gestao_de_projetos.config;
 
 // importações locais e do spring:
-
-import com.danilo.api_gestao_de_projetos.security.JwtAuthenticationFilter;
+import com.danilo.api_gestao_de_projetos.config.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
